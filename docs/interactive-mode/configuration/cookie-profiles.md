@@ -1,5 +1,5 @@
 ---
-sidebar_label: "🍪 Cookie profiles"
+sidebar_label: "Cookie profiles"
 ---
 
 # Cookie profiles

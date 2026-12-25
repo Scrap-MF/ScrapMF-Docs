@@ -1,5 +1,5 @@
 ---
-sidebar_label: "📄 Site configs"
+sidebar_label: "Site configs"
 ---
 
 # Site configs

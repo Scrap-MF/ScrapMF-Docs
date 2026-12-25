@@ -1,5 +1,5 @@
 ---
-sidebar_label: "👤 Manage profiles"
+sidebar_label: "Manage profiles"
 ---
 
 # Manage Profiles

@@ -19,6 +19,7 @@ scrapmf scrape <URL> [OPTIONS]
 | `--dry-run` | Print what would be downloaded; download nothing. |
 | `--no-archive` | Ignore the already-downloaded memory for this run. |
 | `--profile-pic-only` | Threads only: download the profile picture instead of posts. |
+| `--json` | Write one JSON report to stdout (supported for `scrape` and `doctor`). |
 | `-v`, `-vv` | Increase verbosity (`-vv` for debug). |
 
 ### `--cookies-from-browser` values
@@ -29,8 +30,26 @@ scrapmf scrape <URL> [OPTIONS]
 
 ### `--dry-run`
 
-Builds the request, prints `Would scrape: <url>` and the resolved output
-directory, then exits without downloading anything.
+Builds the request and resolves the output without downloading media. A dry run
+still contacts sites and respects paused sessions.
+
+### `--json`
+
+`scrape --json` writes one JSON document to stdout, including on validation
+failure, backend failure, or cancellation. Progress and diagnostics go to
+stderr.
+
+The document includes `schema_version` (`1`), `status`, `exit_code`,
+`success_count`, `failed`, `skipped`, `challenge_failures`, `files`,
+`integrity`, `diagnostics`, and `error`. Status values are `success` (exit `0`),
+`partial` or `failed` (exit `1`), and `cancelled` (exit `130`).
+
+`integrity` contains a checked-file count and issues with a path, kind, and
+recommended remedy. Incomplete files or unreadable media make the run partial; a
+HEVC compatibility warning alone does not.
+
+`--json` is only supported by `scrape` and `doctor`. Other commands reject it
+with exit code `2`.
 
 ## What is validated before the run
 
@@ -38,6 +57,9 @@ directory, then exits without downloading anything.
 - **Output**: must not be empty, must not resolve inside a protected system
   directory (`/`, `/etc`, `/var`, …) and must not contain `..`.
 - **Extra args** from a preset: validated against an allow-list.
+- **Session safety**: if the selected site/session is paused after a site
+  restriction, the run is refused until you review and resume it with
+  [`scrapmf safety`](./safety).
 
 ## Where the output goes
 
@@ -64,9 +86,9 @@ only the missing pieces are fetched again.
 |---|---|
 | `0` | success |
 | `1` | error (see the message) |
-| `2` | no subcommand given outside a terminal |
+| `2` | no subcommand given outside a terminal, or invalid CLI usage |
 | `130` | aborted with Ctrl+C |
 
 ## Next
 
-[scrapmf config](./config) · [scrapmf doctor & setup](./doctor-setup)
+[scrapmf config](./config) · [scrapmf safety](./safety) · [scrapmf doctor & setup](./doctor-setup)

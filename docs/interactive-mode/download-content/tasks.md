@@ -1,5 +1,5 @@
 ---
-sidebar_label: "📋 Tasks"
+sidebar_label: "Tasks"
 ---
 
 # Tasks

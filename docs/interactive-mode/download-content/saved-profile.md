@@ -1,5 +1,5 @@
 ---
-sidebar_label: "👤 Saved profile"
+sidebar_label: "Saved profile"
 ---
 
 # Saved profile

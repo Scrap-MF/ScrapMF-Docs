@@ -1,5 +1,5 @@
 ---
-sidebar_label: "📱 Termux scan"
+sidebar_label: "Termux scan"
 ---
 
 # Termux MediaScan

@@ -1,5 +1,5 @@
 ---
-sidebar_label: "🌐 Site-specific flows"
+sidebar_label: "Site-specific flows"
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -29,6 +29,10 @@ Served by the optional **Threadstractor** plugin rather than gallery-dl.
 Enable it from the **Plugins** menu first; otherwise threads URLs fail with
 an actionable message.
 
+Content kinds: `All · Photos · Videos · Profile`. When you select **All**,
+ScrapMF runs one native Threads job (no content-selection flags). Partial
+selections run explicit per-kind jobs.
+
 ## <img src={useBaseUrl('/img/networks/facebook.svg')} alt="Facebook" width="24" style={{verticalAlign:"middle",marginRight:"8px"}} /> Facebook
 
 Distinguishes **Posts**, **Albums** and **Videos**; handles profile URLs and
@@ -40,9 +44,13 @@ TikTok is served by the **Tikstractormf** plugin rather than gallery-dl.
 Enable it from **Plugins → Tikstractormf**; without it TikTok surfaces stay
 hidden.
 
-Content kinds: `All · Videos · Photos · Stories · Profile`. TikTok reports
-posts lost to JavaScript challenges so you know when to refresh the browser
-session.
+Content kinds: `All · Videos · Photos · Stories · Profile`. When you select
+**All**, ScrapMF runs one native TikTok job (no content-selection flags).
+Partial selections run explicit per-kind jobs (for example `--videos-only`,
+`--photos-only`, `--stories-only`, or profile-picture mode).
+
+TikTok reports posts lost to JavaScript challenges so you know when to refresh
+the browser session.
 
 ## <img src={useBaseUrl('/img/networks/vsco.svg')} alt="VSCO" width="24" style={{verticalAlign:"middle",marginRight:"8px"}} /> VSCO
 
@@ -50,10 +58,13 @@ Standard single-pass scrape.
 
 ## Dashboard and logs
 
-Every batch runs inside a full-screen dashboard on a TTY: one row per job,
-live file counters, and Ctrl+C to abort (exit code `130`). Because
-terminals cannot copy from the alternate screen, gallery-dl output is also
-mirrored to a persistent log:
+Every batch runs inside a full-screen dashboard on a TTY. Jobs are grouped by
+path (`root → site → account`) and show one leaf per selection, with live file
+counters and per-step progress when applicable. Press Ctrl+C to abort (exit
+code `130`).
+
+Because terminals cannot copy from the alternate screen, gallery-dl output is
+also mirrored to a persistent log:
 
 ```
 ~/.local/state/scrapmf/logs/<timestamp>-<site>-<user>.log

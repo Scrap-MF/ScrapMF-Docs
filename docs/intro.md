@@ -14,7 +14,9 @@ It does not reimplement downloading. Instead it:
 - wraps the backend in a guided terminal UI, so archiving a profile is picking
   a username from a menu;
 - remembers what it already downloaded, so re-runs only fetch what is new;
-- reports incomplete files and quality at the end.
+- reports incomplete files and quality at the end;
+- can schedule recurring downloads with Watch and pauses sessions when a site
+  reports a restriction.
 
 ```bash
 scrapmf

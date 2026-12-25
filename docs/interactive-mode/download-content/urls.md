@@ -1,5 +1,5 @@
 ---
-sidebar_label: "🔗 URL(s)"
+sidebar_label: "URL(s)"
 ---
 
 # URL(s)

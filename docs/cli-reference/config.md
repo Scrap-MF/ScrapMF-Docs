@@ -22,6 +22,9 @@ renamed over the original, so a crash cannot leave you with a half-written file.
 output_dir = "~/scrapmf"
 archive = true
 # cookies_from_browser = "brave-origin"
+# session_interval_seconds = 2
+# watch_max_concurrent = 4
+# watch_history_days = 0
 
 [backend]
 # gallery_dl_path = "/custom/path"
@@ -35,6 +38,9 @@ archive = true
 | `output_dir` | `~/scrapmf` | Base output directory. `~` is expanded. |
 | `archive` | `true` | Keep a per-account download archive (dedup). |
 | `cookies_from_browser` | unset | Browser to read session cookies from, for every site. |
+| `session_interval_seconds` | `2` | Minimum idle time between jobs on the same site and session. `0` disables only this delay. Applies to manual runs, tasks, and watch (including lookups/dry runs). |
+| `watch_max_concurrent` | `4` | Maximum concurrent Watch cycles, including jobs queued for a session. Valid range: `1`-`32`. Restart the scheduler after changing it. |
+| `watch_history_days` | `0` | Delete Watch history older than this many days. `0` keeps all history. Cleanup runs at scheduler startup and every 24 hours. |
 
 ### `[backend]`
 
@@ -45,4 +51,4 @@ archive = true
 
 ## Next
 
-[Configuration overview](../configuration/overview)
+[Configuration overview](../configuration/overview) · [Watch](./watch)

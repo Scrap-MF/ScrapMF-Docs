@@ -1,5 +1,5 @@
 ---
-sidebar_label: "🌐 Manage sites"
+sidebar_label: "Manage sites"
 ---
 
 # Manage Sites

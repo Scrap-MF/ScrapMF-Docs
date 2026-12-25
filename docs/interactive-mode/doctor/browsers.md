@@ -1,5 +1,5 @@
 ---
-sidebar_label: "🌐 Browsers"
+sidebar_label: "Browsers"
 ---
 
 # Browsers (cookies)

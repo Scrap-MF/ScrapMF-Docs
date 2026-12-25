@@ -1,5 +1,5 @@
 ---
-sidebar_label: "📦 Backend"
+sidebar_label: "Backend"
 ---
 
 # Backend (gallery-dl)

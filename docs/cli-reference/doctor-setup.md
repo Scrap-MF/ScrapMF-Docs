@@ -2,11 +2,18 @@
 
 ## doctor
 
-Health check for backends and system. Reports:
+Health check for backends and system.
+
+```bash
+scrapmf doctor
+scrapmf doctor --json
+```
+
+Doctor reports:
 
 - the resolved gallery-dl binary and its source label:
   `bundled (pinned)` · `explicit override` · `system (NOT pinned)` · missing;
-- plugins: whether Threads is enabled, and the Termux media scan;
+- plugins: whether Threads/TikTok/Termux scan are enabled, and plugin state;
 - browsers with detectable cookie databases;
 - `secret-tool` (GNOME/libsecret) and KWallet availability;
 - D-Bus session reachability;
@@ -19,6 +26,8 @@ Health check for backends and system. Reports:
 `doctor` exits non-zero if any required check fails. Run it first whenever
 something is not working.
 
+`--json` is supported by `doctor` and `scrape`.
+
 ## setup
 
 Install scrapmf's **own pinned gallery-dl build** into
@@ -29,8 +38,12 @@ scrapmf setup          # asks for confirmation on a TTY
 scrapmf setup --yes    # skip the prompt (required for scripts)
 ```
 
-The download (~23 MB) is verified against the official `SHA256SUMS` of
-gallery-dl **v1.32.19** before it is moved into place. It never auto-updates —
+`setup` is hidden from `--help`. On the first interactive run, scrapmf offers to
+install the bundled backend automatically (controlled by
+`backend.auto_install_backends`).
+
+The download (~23 MB) is verified against the official `SHA256SUMS` of the
+pinned gallery-dl release before it is moved into place. It never auto-updates;
 new pins ship with scrapmf releases.
 
 On non-x86_64 architectures there is no standalone upstream build; `setup`
@@ -38,4 +51,4 @@ prints a pinned `pipx install gallery-dl==<version>` fallback instead.
 
 ## Next
 
-[The pinned backend](../backend/pinned-gallery-dl)
+[The pinned backend](../backend/pinned-gallery-dl) · [scrapmf safety](./safety)

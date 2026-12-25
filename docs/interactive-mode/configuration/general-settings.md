@@ -1,5 +1,5 @@
 ---
-sidebar_label: "🔧 General settings"
+sidebar_label: "General settings"
 ---
 
 # General settings
@@ -18,8 +18,19 @@ sidebar_label: "🔧 General settings"
 
 ## Plugins
 
-Plugin state (Threads, Termux MediaScan) is managed from the **Plugins** menu,
-not here, but the general settings screen reports the threads plugin status.
+Plugin state (Threads, TikTok, Termux MediaScan) is managed from the
+**Plugins** menu, not here, but the general settings screen reports plugin
+status.
+
+## Additional config keys
+
+Some runtime settings are configured in `config.toml` (see
+[config reference](../../cli-reference/config)):
+
+- `session_interval_seconds` — minimum idle time between jobs on the same site
+  and session.
+- `watch_max_concurrent` — max concurrent Watch cycles.
+- `watch_history_days` — automatic Watch history retention.
 
 ## See also
 

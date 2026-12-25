@@ -77,3 +77,39 @@ session**: the stories/reels endpoints require a fresher cookie than posts.
   export SCRAPMF_GALLERY_DL="$HOME/.local/share/scrapmf/gdl-dev/bin/gallery-dl"
   ```
   (or set `backend.gallery_dl_path` in `config.toml`).
+
+## "Session paused" / rate limit / verification required
+
+ScrapMF stops a run when a site reports a rate limit, access denial, or account
+verification requirement. It pauses that site/session so other runs do not keep
+hitting the same restriction.
+
+- Check paused sessions: `scrapmf safety list`
+- Resolve the restriction in the account/browser first.
+- Resume manually: `scrapmf safety resume <ID>`
+
+If the site sent `Retry-After`, ScrapMF refuses early resume until that deadline
+passes.
+
+## "Session busy" or jobs waiting
+
+Manual runs, tasks, and Watch share per-site/session guards. A direct
+`scrapmf scrape` reports when the session is busy. Batches queue in order and
+wait for the configured session interval (`general.session_interval_seconds`,
+default `2`).
+
+## Watch says it is already running
+
+Only one Watch scheduler runs per config directory. Check for an existing
+`scrapmf watch run` process or the user systemd service:
+
+```sh
+scrapmf watch service status
+systemctl --user status scrapmf-watch.service
+```
+
+## Watch database needs upgrade
+
+After upgrading ScrapMF, stop old Watch processes/services first, then run a
+Watch command (for example `scrapmf watch list`) to upgrade `watch.sqlite`
+safely before starting the scheduler again.

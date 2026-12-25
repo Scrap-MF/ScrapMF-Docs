@@ -36,3 +36,15 @@ documented for Linux; on Windows use `--cookies` with an exported `cookies.txt`.
 
 `~/.local/state/scrapmf/logs/`. The 20 newest runs are kept; older ones are
 pruned automatically.
+
+## What is Watch?
+
+Watch runs recurring downloads on a schedule (`scrapmf watch ...`). It reuses
+normal ScrapMF tasks/profiles/custom sources, respects session guards, and keeps
+history in `~/.config/scrapmf/watch/watch.sqlite`.
+
+## What does "session paused" mean?
+
+ScrapMF paused a site/session after a rate limit, access denial, or account
+verification signal. Check `scrapmf safety list`, fix the account restriction,
+then run `scrapmf safety resume <ID>`.
