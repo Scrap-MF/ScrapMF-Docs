@@ -39,3 +39,15 @@ exportado.
 
 `~/.local/state/scrapmf/logs/`. Se conservan las 20 ejecuciones más recientes;
 las antiguas se podan automáticamente.
+
+## ¿Qué es Watch?
+
+Watch ejecuta descargas recurrentes en un horario (`scrapmf watch ...`). Reusa
+tareas/perfiles/fuentes custom normales de ScrapMF, respeta guardas de sesión y
+guarda historial en `~/.config/scrapmf/watch/watch.sqlite`.
+
+## ¿Qué significa "session paused"?
+
+ScrapMF pausó una sesión/sitio después de una señal de rate limit, denegación de
+acceso o verificación de cuenta. Revisa `scrapmf safety list`, corrige la
+restricción de la cuenta y luego ejecuta `scrapmf safety resume <ID>`.

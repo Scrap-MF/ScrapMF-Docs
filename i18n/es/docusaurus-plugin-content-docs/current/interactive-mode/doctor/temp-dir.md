@@ -1,5 +1,5 @@
 ---
-sidebar_label: "📁 Temp dir"
+sidebar_label: "Temp dir"
 ---
 
 # Temp dir

@@ -1,5 +1,5 @@
 ---
-sidebar_label: "👤 Perfil guardado"
+sidebar_label: "Perfil guardado"
 ---
 
 # Perfil guardado

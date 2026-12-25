@@ -1,5 +1,5 @@
 ---
-sidebar_label: "⚡ Quick scrape"
+sidebar_label: "Quick scrape"
 ---
 
 # Quick scrape

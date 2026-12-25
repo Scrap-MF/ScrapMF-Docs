@@ -1,5 +1,5 @@
 ---
-sidebar_label: "🗄️ Archive"
+sidebar_label: "Archive"
 ---
 
 # Archive de descarga

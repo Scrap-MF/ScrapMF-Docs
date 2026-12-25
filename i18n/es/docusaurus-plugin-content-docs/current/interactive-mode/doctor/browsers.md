@@ -1,5 +1,5 @@
 ---
-sidebar_label: "🌐 Navegadores"
+sidebar_label: "Navegadores"
 ---
 
 # Navegadores (cookies)

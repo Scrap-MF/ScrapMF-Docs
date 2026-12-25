@@ -1,5 +1,5 @@
 ---
-sidebar_label: "🧵 Threads"
+sidebar_label: "Threads"
 ---
 
 # Threads (ThreadstractorMF)

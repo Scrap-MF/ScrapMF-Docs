@@ -71,3 +71,39 @@ posts.
   export SCRAPMF_GALLERY_DL="$HOME/.local/share/scrapmf/gdl-dev/bin/gallery-dl"
   ```
   (o pon `backend.gallery_dl_path` en `config.toml`).
+
+## "Session paused" / rate limit / verificación requerida
+
+ScrapMF detiene una ejecución cuando un sitio reporta rate limit, denegación de
+acceso o requerimiento de verificación de cuenta. Pausa esa sesión/sitio para no
+seguir golpeando la misma restricción.
+
+- Ver sesiones pausadas: `scrapmf safety list`
+- Resuelve la restricción en la cuenta/navegador primero.
+- Reanuda manualmente: `scrapmf safety resume <ID>`
+
+Si el sitio envió `Retry-After`, ScrapMF rechaza la reanudación temprana hasta
+que pase ese plazo.
+
+## "Session busy" o jobs esperando
+
+Las ejecuciones manuales, tareas y Watch comparten guardas por sitio/sesión. Un
+`scrapmf scrape` directo avisa cuando la sesión está ocupada. Los lotes se
+encolan en orden y esperan el intervalo configurado
+(`general.session_interval_seconds`, por defecto `2`).
+
+## Watch dice que ya está corriendo
+
+Solo un scheduler Watch corre por directorio de configuración. Revisa procesos
+existentes o el servicio systemd de usuario:
+
+```sh
+scrapmf watch service status
+systemctl --user status scrapmf-watch.service
+```
+
+## La base de datos de Watch necesita upgrade
+
+Después de actualizar ScrapMF, detén procesos/servicios Watch viejos primero y
+luego ejecuta un comando Watch (por ejemplo `scrapmf watch list`) para migrar
+`watch.sqlite` de forma segura antes de iniciar el scheduler.

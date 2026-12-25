@@ -12,14 +12,15 @@ scrapmf scrape <URL> [OPTIONS]
 
 | Flag | Descripción |
 |---|---|
-| `-o, --output <PATH>` | Directorio de salida. Se expande `~`. |
+| `-o, --output <PATH>` | Directorio de salida. `~` se expande. |
 | `--preset <NAME>` | Preset de tu configuración. |
 | `--cookies <FILE>` | Archivo de cookies (formato Netscape `cookies.txt`). |
-| `--cookies-from-browser <BROWSER>` | Lee cookies de un navegador en lugar de un archivo. |
+| `--cookies-from-browser <BROWSER>` | Lee cookies desde un navegador en lugar de un archivo. |
 | `--dry-run` | Imprime lo que se descargaría; no descarga nada. |
-| `--no-archive` | Ignora la memoria de ya-descargado para esta ejecución. |
-| `--profile-pic-only` | Solo Threads: descarga la foto de perfil en lugar de posts. |
-| `-v, -vv` | Aumenta la verbosidad (`-vv` para debug). |
+| `--no-archive` | Ignora la memoria de ya descargado para esta ejecución. |
+| `--profile-pic-only` | Solo Threads: descarga la foto de perfil en lugar de publicaciones. |
+| `--json` | Escribe un reporte JSON en stdout (soportado por `scrape` y `doctor`). |
+| `-v`, `-vv` | Aumenta verbosidad (`-vv` para debug). |
 
 ### Valores de `--cookies-from-browser`
 
@@ -29,19 +30,36 @@ scrapmf scrape <URL> [OPTIONS]
 
 ### `--dry-run`
 
-Construye la petición, imprime `Would scrape: <url>` y el directorio de salida
-resuelto, luego sale sin descargar nada.
+Construye la solicitud y resuelve la salida sin descargar medios. Un dry run
+igual contacta sitios y respeta sesiones pausadas.
 
-## Qué se valida antes de la ejecución
+### `--json`
 
-- **URL**: debe ser `http` o `https` y tener como máximo 2048 caracteres.
-- **Salida**: no puede estar vacía, no puede resolverse dentro de un directorio
-  protegido del sistema (`/`, `/etc`, `/var`, …) y no puede contener `..`.
-- **Extra args** de un preset: validados contra una allow-list.
+`scrape --json` escribe un documento JSON en stdout, incluso en fallo de
+validación, fallo del backend o cancelación. El progreso y diagnósticos van a
+stderr.
+
+El documento incluye `schema_version` (`1`), `status`, `exit_code`,
+`success_count`, `failed`, `skipped`, `challenge_failures`, `files`,
+`integrity`, `diagnostics` y `error`. Estados: `success` (salida `0`),
+`partial` o `failed` (salida `1`), y `cancelled` (salida `130`).
+
+`--json` solo está soportado por `scrape` y `doctor`. Otros comandos lo
+rechazan con código de salida `2`.
+
+## Qué se valida antes de ejecutar
+
+- **URL**: debe ser `http` o `https` y de máximo 2048 caracteres.
+- **Salida**: no debe estar vacía, no debe resolver dentro de un directorio
+  protegido del sistema (`/`, `/etc`, `/var`, …) y no debe contener `..`.
+- **Args extra** de un preset: validados contra una lista permitida.
+- **Seguridad de sesión**: si la sesión/sitio seleccionado está pausada por una
+  restricción del sitio, la ejecución se rechaza hasta revisarla y reanudarla con
+  [`scrapmf safety`](./safety).
 
 ## Dónde va la salida
 
-El directorio de salida se resuelve en este orden (gana el primero):
+El directorio de salida se resuelve en este orden (el primero gana):
 
 1. `--output` en la línea de comandos
 2. `output_dir` de un preset o de `sites/<site>.toml`
@@ -49,14 +67,14 @@ El directorio de salida se resuelve en este orden (gana el primero):
 
 ## Después de una ejecución
 
-scrapmf escanea lo que llegó al disco y reporta:
+scrapmf escanea lo que quedó en disco y reporta:
 
 - archivos `.part` huérfanos (la descarga se interrumpió);
-- archivos de la familia MP4 sin átomo `moov` (truncados, no reproducibles);
+- archivos MP4 sin átomo `moov` (truncados, no reproducibles);
 - un resumen de calidad (resolución × codec).
 
-Si un archivo está incompleto, bórralo y re-ejecuta: los nombres de archivo
-deterministas hacen que solo se traigan las partes faltantes.
+Si un archivo está incompleto, bórralo y vuelve a ejecutar: los nombres
+deterministas hacen que solo se vuelvan a bajar las piezas faltantes.
 
 ## Códigos de salida
 
@@ -64,9 +82,9 @@ deterministas hacen que solo se traigan las partes faltantes.
 |---|---|
 | `0` | éxito |
 | `1` | error (ver el mensaje) |
-| `2` | sin subcomando fuera de una terminal |
+| `2` | no se dio subcomando fuera de una terminal, o uso CLI inválido |
 | `130` | abortado con Ctrl+C |
 
 ## Siguiente
 
-[scrapmf config](./config) · [scrapmf doctor & setup](./doctor-setup)
+[scrapmf config](./config) · [scrapmf safety](./safety) · [scrapmf doctor & setup](./doctor-setup)

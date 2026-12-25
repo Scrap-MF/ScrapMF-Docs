@@ -14,7 +14,8 @@ No reimplementa la descarga. En su lugar:
 - envuelve el backend en una interfaz de terminal guiada, para que archivar un
   perfil sea elegir un usuario en un menú;
 - recuerda lo que ya descargó, para que las re-ejecuciones solo traigan lo nuevo;
-- reporta archivos incompletos y calidad al final.
+- reporta archivos incompletos y calidad al final;
+- puede programar descargas recurrentes con Watch y pausa sesiones cuando un sitio reporta una restricción.
 
 ```bash
 scrapmf

@@ -11,14 +11,12 @@ import styles from './index.module.css';
 
 type FeatureItem = {
   title: string;
-  emoji: string;
   description: ReactNode;
 };
 
 const FeatureList: FeatureItem[] = [
   {
     title: translate({id: 'homepage.feature.pinned-backend.title', message: 'Pinned backend'}),
-    emoji: '📌',
     description: (
       <Translate id="homepage.feature.pinned-backend.desc">
         Ships its own tested gallery-dl build, verified against official
@@ -28,7 +26,6 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: translate({id: 'homepage.feature.interactive.title', message: 'Interactive by default'}),
-    emoji: '🧭',
     description: (
       <Translate id="homepage.feature.interactive.desc">
         Pick a profile, a network and content types from menus. Or paste a
@@ -38,7 +35,6 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: translate({id: 'homepage.feature.session.title', message: 'Session aware'}),
-    emoji: '🍪',
     description: (
       <Translate id="homepage.feature.session.desc">
         Named cookie profiles captured straight from Firefox or Chromium,
@@ -48,7 +44,6 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: translate({id: 'homepage.feature.integrity.title', message: 'Integrity checked'}),
-    emoji: '🔍',
     description: (
       <Translate id="homepage.feature.integrity.desc">
         Every run verifies downloads: truncated videos (missing moov atom),
@@ -58,7 +53,6 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: translate({id: 'homepage.feature.safe.title', message: 'Safe by design'}),
-    emoji: '🛡️',
     description: (
       <Translate id="homepage.feature.safe.desc">
         URL validation, protected system paths, allow-listed backend flags,
@@ -68,7 +62,6 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: translate({id: 'homepage.feature.dashboard.title', message: 'Live dashboard'}),
-    emoji: '📊',
     description: (
       <Translate id="homepage.feature.dashboard.desc">
         Full-screen TUI with per-job progress and instant Ctrl-C. Output is
@@ -78,13 +71,10 @@ const FeatureList: FeatureItem[] = [
   },
 ];
 
-function Feature({title, emoji, description}: FeatureItem) {
+function Feature({title, description}: FeatureItem) {
   return (
     <div className={clsx('col col--4')}>
       <div className="text--center padding-horiz--md">
-        <div className={styles.featureEmoji} role="img" aria-label={title}>
-          {emoji}
-        </div>
         <Heading as="h3">{title}</Heading>
         <p>{description}</p>
       </div>

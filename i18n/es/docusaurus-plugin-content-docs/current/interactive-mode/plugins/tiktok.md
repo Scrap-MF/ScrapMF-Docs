@@ -1,5 +1,5 @@
 ---
-sidebar_label: "🎵 TikTok"
+sidebar_label: "TikTok"
 ---
 
 # TikTok (Tikstractormf)
