@@ -14,6 +14,7 @@ const config: Config = {
   title: 'ScrapMF',
   tagline: 'Safe, interactive archiver for social media galleries',
   favicon: 'img/favicon/favicon.ico',
+  clientModules: [require.resolve('./src/clientModules/localeDetect.ts')],
   headTags: [
     {tagName: 'link', attributes: {rel: 'icon', type: 'image/png', sizes: '16x16', href: 'img/favicon/favicon-16x16.png'}},
     {tagName: 'link', attributes: {rel: 'icon', type: 'image/png', sizes: '32x32', href: 'img/favicon/favicon-32x32.png'}},
