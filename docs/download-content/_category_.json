@@ -1,0 +1,9 @@
+{
+  "label": "Download content",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Ways to download content: profiles, URLs, quick scrape, tasks, and site-specific flows.",
+    "slug": "/download-content"
+  }
+}

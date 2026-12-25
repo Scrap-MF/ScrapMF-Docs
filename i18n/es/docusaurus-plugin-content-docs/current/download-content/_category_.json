@@ -1,0 +1,9 @@
+{
+  "label": "Descargar contenido",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Formas de descargar contenido: perfiles, URLs, scrape rápido, tareas y flujos por sitio.",
+    "slug": "/download-content"
+  }
+}
