@@ -4,9 +4,8 @@ sidebar_label: "Overview"
 
 # Download content
 
-**Download content** is the first entry of the main menu. It runs scrapes
-against the accounts or URLs you choose and writes the results under your
-output directory.
+This section covers the main ways to download content with ScrapMF (from the
+TUI or equivalent CLI flows) and where the results are written.
 
 From here you can take one of these paths:
 

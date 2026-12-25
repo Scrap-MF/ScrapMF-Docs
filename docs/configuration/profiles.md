@@ -49,37 +49,16 @@ From the TUI you can create, edit, and delete profiles without touching TOML.
 Legacy `sites = ["instagram"]` lists are still accepted and migrated to
 `accounts` automatically.
 
-## Use a saved profile to download
+## Download with a saved profile
 
-In the TUI, **Download content → Saved profile** runs a profile as a reusable
-batch.
+Profiles can be used from **Download content → Saved profile** in the TUI as a
+reusable batch (pick profile, select accounts, choose content, run).
 
-Flow:
-1. Pick a profile (example profiles are hidden).
-2. Select accounts (multi-select; sites can be mixed).
-3. Select content kinds per account.
-4. Review and run.
-
-Behavior:
-- If a site has no content menu, ScrapMF uses `Posts` by default.
-- If you select one menu-capable account (or mixed sites), ScrapMF asks per account.
-- If you select 2+ accounts from the same menu-capable site, ScrapMF can apply the same selection to all.
-- `All` selects every content kind supported by that site.
-- `Esc` goes back to the previous step.
+For the step-by-step flow and behavior (`All`, per-account selection, shortcuts,
+output layout), see [Saved profile](../download-content/saved-profile).
 
 For Threads/TikTok, a complete `All` selection runs as one native job; partial
-selections run per kind. See [Site-specific flows](../configuration/sites#customize-names-and-layout) and site behavior in your configured site files.
-
-## Output layout
-
-Saved profile runs use the profile name as root:
-
-```text
-{scrapmf_root}/{category}/{username|user}/<site.toml suffix>
-```
-
-- `scrapmf_root` = profile name.
-- The final suffix comes from `sites/<site>.toml`.
+selections run per kind. See [Site-specific flows](./site-flows) and [Sites](./sites).
 
 ## Cookies and config resolution
 

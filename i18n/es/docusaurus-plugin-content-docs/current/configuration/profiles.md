@@ -49,38 +49,17 @@ Desde la TUI puedes crear, editar y borrar perfiles sin tocar TOML.
 Las listas legacy `sites = ["instagram"]` todavía se aceptan y se migran a
 `accounts` automáticamente.
 
-## Usar un perfil guardado para descargar
+## Descargar con un perfil guardado
 
-En la TUI, **Descargar contenido → Perfil guardado** ejecuta un perfil como lote
-reutilizable.
+Los perfiles se pueden usar desde **Descargar contenido → Perfil guardado** en
+la TUI como un lote reutilizable (elegir perfil, seleccionar cuentas, elegir
+contenido, ejecutar).
 
-Flujo:
-1. Elegir perfil (los perfiles de ejemplo se ocultan).
-2. Seleccionar cuentas (multiselección; se pueden mezclar sitios).
-3. Seleccionar tipos de contenido por cuenta.
-4. Revisar y ejecutar.
-
-Comportamiento:
-- Si un sitio no tiene menú de contenido, ScrapMF usa `Posts` por defecto.
-- Si seleccionas 1 cuenta con menú (o sitios mixtos), ScrapMF pregunta por cuenta.
-- Si seleccionas 2+ cuentas del mismo sitio con menú, ScrapMF puede aplicar la misma selección a todas.
-- `All` selecciona todos los tipos soportados por ese sitio.
-- `Esc` vuelve al paso anterior.
+Para el flujo paso a paso y comportamiento (`All`, selección por cuenta,
+atajos, layout de salida), ver [Perfil guardado](../download-content/saved-profile).
 
 En Threads/TikTok, una selección completa `All` se ejecuta como un job nativo;
-las selecciones parciales se ejecutan por tipo. Ver
-[Personalizar nombres y disposición](./sites#personalizar-nombres-y-disposición).
-
-## Layout de salida
-
-Las ejecuciones de perfil guardado usan el nombre del perfil como raíz:
-
-```text
-{scrapmf_root}/{category}/{username|user}/<sufijo de sites/<site>.toml>
-```
-
-- `scrapmf_root` = nombre del perfil.
-- El sufijo final viene de `sites/<site>.toml`.
+las selecciones parciales se ejecutan por tipo. Ver [Flujos por sitio](./site-flows) y [Sitios](./sites).
 
 ## Cookies y resolución de configuración
 

@@ -4,9 +4,8 @@ sidebar_label: "Resumen"
 
 # Descargar contenido
 
-**Descargar contenido** es la primera entrada del menú principal. Ejecuta scrapes
-contra las cuentas o URLs que elijas y escribe los resultados en tu directorio
-de salida.
+Esta sección cubre las formas principales de descargar contenido con ScrapMF
+(desde la TUI o flujos equivalentes en CLI) y dónde se escriben los resultados.
 
 Desde aquí puedes tomar una de estas rutas:
 

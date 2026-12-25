@@ -22,6 +22,7 @@ scrapmf plugins remove <id>
 
 El estado también se ve en el menú interactivo **Plugins** y en `scrapmf doctor`.
 
-## Siguiente
+## Ver también
 
-[Resumen de configuración](../configuration/overview)
+- [scrapmf doctor & setup](./doctor-setup)
+- [Resumen de configuración](../configuration/overview)

@@ -1,6 +1,10 @@
 # scrapmf sites & profiles
 
-Small CLI helpers for inspecting configured sites and cookie profiles.
+CLI helpers for listing registered sites and stored cookie profiles.
+
+> Note: `scrapmf profiles` here refers to **cookie profiles** (`cookies/*.txt`),
+> not account profiles (`profiles/*.toml`). For account profile configuration,
+> see [Configuration: Profiles](../configuration/profiles).
 
 ## Sites
 
@@ -10,7 +14,7 @@ scrapmf sites list
 
 Lists registered sites and their backends.
 
-## Profiles
+## Cookie profiles
 
 ```bash
 scrapmf profiles list
@@ -20,6 +24,6 @@ Lists stored cookie profiles.
 
 ## See also
 
-- [Sites configuration](../configuration/sites)
-- [Profiles configuration](../configuration/profiles)
 - [Cookie profiles](../cookies/profiles)
+- [Configuration: Profiles](../configuration/profiles)
+- [Sites configuration](../configuration/sites)

@@ -40,6 +40,7 @@ archive = true
 | `session_interval_seconds` | `2` | Tiempo mínimo de espera entre jobs del mismo sitio y sesión. `0` desactiva solo este delay. Aplica a ejecuciones manuales, tareas y watch (incluyendo lookups/dry runs). |
 | `watch_max_concurrent` | `4` | Máximo de ciclos Watch concurrentes, incluyendo jobs en cola por sesión. Rango válido: `1`-`32`. Reinicia el scheduler después de cambiarlo. |
 | `watch_history_days` | `0` | Borra historial de Watch más antiguo que esta cantidad de días. `0` conserva todo el historial. La limpieza corre al iniciar el scheduler y cada 24 horas. |
+| `language` | `en` | Idioma de UI (`en` o `es`). |
 
 ### `[backend]`
 
