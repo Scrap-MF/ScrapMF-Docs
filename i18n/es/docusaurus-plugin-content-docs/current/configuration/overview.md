@@ -1,3 +1,8 @@
+---
+sidebar_position: 1
+sidebar_label: "Resumen"
+---
+
 # Resumen de configuración
 
 Todo vive bajo `~/.config/scrapmf/` (consciente de XDG):
@@ -17,6 +22,17 @@ Todo vive bajo `~/.config/scrapmf/` (consciente de XDG):
     └── restrictions.sqlite
 ```
 
+## Qué configurar primero
+
+| Necesidad | Dónde |
+|---|---|
+| Carpeta de salida, archive, sesión de navegador por defecto, intervalo de sesión | [Ajustes generales](./general-settings) |
+| Opciones por red (salida, cookies, rate limits, args del extractor) | [Sitios](./sites) |
+| Una persona con cuentas en varias redes | [Perfiles](./profiles) |
+| Un lote reutilizable (cuentas + contenido fijo) | [Tareas](./tasks) |
+| Descargas recurrentes | [Watch](./watch) y [CLI de Watch](../cli-reference/watch) |
+| Archivos de cookies con nombre / captura desde navegador | [Perfiles de cookies](../cookies/profiles) |
+
 ## Precedencia de resolución
 
 | Qué | Orden (gana el primero) |
@@ -28,14 +44,8 @@ Todo vive bajo `~/.config/scrapmf/` (consciente de XDG):
 Los archivos en capas se cargan en cada ejecución: un archivo en `sites/` o
 `profiles/` reemplaza el mapa inline del mismo nombre en `config.toml`.
 
-## Ajustes generales (notables)
+## Estado de seguridad
 
-`[general]` en `config.toml` también controla coordinación en runtime:
-
-- `session_interval_seconds` (por defecto `2`): tiempo mínimo de espera entre jobs del mismo sitio y sesión (`0` desactiva solo este delay).
-- `watch_max_concurrent` (por defecto `4`, rango `1`-`32`): máximo de ciclos Watch concurrentes.
-- `watch_history_days` (por defecto `0`): limpieza automática del historial Watch en días (`0` conserva todo).
-
-## Siguiente
-
-[Sitios](./sites) · [Perfiles](./profiles) · [Watch CLI](../cli-reference/watch) · [Safety](../cli-reference/safety)
+Las restricciones de sesión (rate limit / verificación / acceso denegado) se
+guardan localmente en `session-safety/` y deben reanudarse explícitamente. Ver
+[scrapmf safety](../cli-reference/safety).

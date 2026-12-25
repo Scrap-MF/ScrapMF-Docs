@@ -1,3 +1,8 @@
+---
+sidebar_position: 4
+sidebar_label: "Profiles"
+---
+
 # Profiles (`profiles/*.toml`)
 
 A profile groups accounts per person: `site → [accounts]`.

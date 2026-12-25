@@ -1,3 +1,8 @@
+---
+sidebar_position: 4
+sidebar_label: "Perfiles"
+---
+
 # Perfiles (`profiles/*.toml`)
 
 Un perfil agrupa cuentas por persona: `site → [accounts]`.

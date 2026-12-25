@@ -1,3 +1,8 @@
+---
+sidebar_position: 3
+sidebar_label: "Sitios"
+---
+
 # Sites (`sites/*.toml`)
 
 Un archivo por red. El nombre del archivo (sin extensión) es la clave de site

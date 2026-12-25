@@ -1,3 +1,8 @@
+---
+sidebar_position: 3
+sidebar_label: "Sites"
+---
+
 # Sites (`sites/*.toml`)
 
 One file per network. The file stem is the site key used by presets, profiles

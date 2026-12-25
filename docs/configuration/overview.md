@@ -1,3 +1,8 @@
+---
+sidebar_position: 1
+sidebar_label: "Overview"
+---
+
 # Configuration overview
 
 Everything lives under `~/.config/scrapmf/` (XDG-aware):
@@ -17,6 +22,17 @@ Everything lives under `~/.config/scrapmf/` (XDG-aware):
     └── restrictions.sqlite
 ```
 
+## What to configure first
+
+| Need | Where |
+|---|---|
+| Output folder, archive, default browser session, session interval | [General settings](./general-settings) |
+| Per-network options (output, cookies, rate limits, extractor args) | [Sites](./sites) |
+| A person with accounts across networks | [Profiles](./profiles) |
+| A reusable batch (fixed accounts + content) | [Tasks](./tasks) |
+| Recurring downloads | [Watch](./watch) and [Watch CLI](../cli-reference/watch) |
+| Named cookie files / browser capture | [Cookie profiles](../cookies/profiles) |
+
 ## Resolution precedence
 
 | What | Order (first wins) |
@@ -28,17 +44,8 @@ Everything lives under `~/.config/scrapmf/` (XDG-aware):
 Layered files are loaded on every run: a file in `sites/` or `profiles/`
 overrides the inline map of the same name in `config.toml`.
 
-## General settings (notable)
+## Safety state
 
-`config.toml` `[general]` also controls runtime coordination:
-
-- `session_interval_seconds` (default `2`): minimum idle time between jobs on
-  the same site and session (`0` disables only this delay).
-- `watch_max_concurrent` (default `4`, range `1`-`32`): max concurrent Watch
-  cycles.
-- `watch_history_days` (default `0`): automatic Watch history cleanup age in
-  days (`0` keeps all history).
-
-## Next
-
-[Sites](./sites) · [Profiles](./profiles) · [Watch CLI](../cli-reference/watch) · [Safety](../cli-reference/safety)
+Session restrictions (rate limit / verification / access denied) are stored
+locally in `session-safety/` and must be resumed explicitly. See
+[scrapmf safety](../cli-reference/safety).
