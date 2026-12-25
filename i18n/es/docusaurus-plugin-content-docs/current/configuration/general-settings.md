@@ -52,5 +52,4 @@ auto_install_backends = true
 ## Ver también
 
 - [Referencia CLI de config](../cli-reference/config)
-- [Ajustes generales en TUI](../interactive-mode/configuration/general-settings)
 - [Watch](./watch)

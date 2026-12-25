@@ -24,4 +24,4 @@ El estado también se ve en el menú interactivo **Plugins** y en `scrapmf docto
 
 ## Siguiente
 
-[Plugins (interactivo)](../interactive-mode/plugins/overview)
+[Resumen de configuración](../configuration/overview)

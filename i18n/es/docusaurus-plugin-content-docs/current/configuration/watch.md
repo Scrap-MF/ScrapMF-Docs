@@ -58,5 +58,4 @@ Se administra automáticamente; normalmente no hace falta editarlo.
 ## Ver también
 
 - [CLI de Watch](../cli-reference/watch)
-- [Watch interactivo](../interactive-mode/watch/overview)
 - [Safety](../cli-reference/safety)

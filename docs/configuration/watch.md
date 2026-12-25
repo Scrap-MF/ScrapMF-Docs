@@ -58,5 +58,4 @@ This is managed automatically; you normally don't edit it.
 ## See also
 
 - [Watch CLI](../cli-reference/watch)
-- [Interactive Watch](../interactive-mode/watch/overview)
 - [Safety](../cli-reference/safety)

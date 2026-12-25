@@ -41,5 +41,4 @@ to create or edit tasks is from the interactive menu.
 
 ## See also
 
-- [Download content: Tasks](../interactive-mode/download-content/tasks)
 - [Watch](./watch)

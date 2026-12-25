@@ -25,4 +25,4 @@ Plugin state is also visible in the interactive **Plugins** menu and in
 
 ## Next
 
-[Plugins (interactive)](../interactive-mode/plugins/overview)
+[Configuration overview](../configuration/overview)

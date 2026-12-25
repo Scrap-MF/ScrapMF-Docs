@@ -101,5 +101,5 @@ values for the six networks and writes them where you ask.
 ## See also
 
 - [Cookie profiles](./profiles)
-- [Configuration → Cookie profiles](../interactive-mode/configuration/cookie-profiles)
+- [Configuration → Cookie profiles](../cookies/profiles)
 - [Getting started → Installation](../getting-started/installation)

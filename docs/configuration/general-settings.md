@@ -52,5 +52,4 @@ auto_install_backends = true
 ## See also
 
 - [CLI config reference](../cli-reference/config)
-- [Interactive general settings](../interactive-mode/configuration/general-settings)
 - [Watch](./watch)

@@ -42,5 +42,4 @@ más fácil de crear o editar tareas es desde el menú interactivo.
 
 ## Ver también
 
-- [Descargar contenido: Tareas](../interactive-mode/download-content/tasks)
 - [Watch](./watch)

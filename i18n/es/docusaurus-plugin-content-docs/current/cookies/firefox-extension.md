@@ -101,5 +101,5 @@ cookies de las seis redes y los escribe donde le pidas.
 ## Ver también
 
 - [Perfiles de cookies](./profiles)
-- [Configuración → Perfiles de cookies](../interactive-mode/configuration/cookie-profiles)
+- [Configuración → Perfiles de cookies](../cookies/profiles)
 - [Primeros pasos → Instalación](../getting-started/installation)
