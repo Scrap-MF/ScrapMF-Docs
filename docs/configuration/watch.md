@@ -5,8 +5,9 @@ sidebar_label: "Watch"
 
 # Watch
 
-Watch runs recurring downloads on a schedule. It reuses the normal scrape
-engine, archive, and session safety rules.
+Watch runs recurring downloads on a schedule. It reuses the normal scrape engine, archive, and session safety rules.
+
+Set it. Let it work. Go do something that actually needs your brain.
 
 ## What you need to configure
 
@@ -28,8 +29,7 @@ Use the [Watch CLI](../cli-reference/watch) or the TUI **Watch** menu.
 
 ## Custom watch source
 
-Custom sources live in `~/.config/scrapmf/watch/NAME.toml` and use the task
-format:
+Custom sources live in `~/.config/scrapmf/watch/NAME.toml` and use the task format:
 
 ```toml
 [[accounts.instagram]]
@@ -52,8 +52,7 @@ See [General settings](./general-settings).
 
 ## State files
 
-Watch stores its schedule/history in `~/.config/scrapmf/watch/watch.sqlite`.
-This is managed automatically; you normally don't edit it.
+Watch stores its schedule/history in `~/.config/scrapmf/watch/watch.sqlite`. This is managed automatically; you normally don't edit it.
 
 ## See also
 

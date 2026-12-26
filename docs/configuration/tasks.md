@@ -14,6 +14,8 @@ Tasks are stored as TOML files in `~/.config/scrapmf/tasks/`.
 - Reuse the same download selection from the TUI (**Download content → Tasks**).
 - Run a saved batch from Watch with `task:NAME`.
 
+Build it once. Run it forever. That's the point.
+
 ## Example
 
 `~/.config/scrapmf/tasks/backup.toml`:
@@ -30,8 +32,7 @@ username = "example"
 kinds = ["Videos"]
 ```
 
-The exact fields depend on the site/account options you saved. The easiest way
-to create or edit tasks is from the interactive menu.
+The exact fields depend on the site/account options you saved. The easiest way to create or edit tasks is from the interactive menu.
 
 ## Notes
 

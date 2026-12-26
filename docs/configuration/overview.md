@@ -5,9 +5,9 @@ sidebar_label: "Overview"
 
 # Configuration overview
 
-Everything lives under `~/.config/scrapmf/` (XDG-aware):
+Everything lives under `~/.config/scrapmf/` (XDG-aware). One place. No scavenger hunt.
 
-```
+```text
 ~/.config/scrapmf/
 ├── config.toml        # global defaults
 ├── sites/*.toml       # per-network options
@@ -41,11 +41,8 @@ Everything lives under `~/.config/scrapmf/` (XDG-aware):
 | Cookies | CLI flag > named `cookie_profile` > account > profile > site > `general.cookies_from_browser` |
 | Extra args | site `extra_args` merged with the account's; validated against an allow-list |
 
-Layered files are loaded on every run: a file in `sites/` or `profiles/`
-overrides the inline map of the same name in `config.toml`.
+Layered files are loaded on every run: a file in `sites/` or `profiles/` overrides the inline map of the same name in `config.toml`.
 
 ## Safety state
 
-Session restrictions (rate limit / verification / access denied) are stored
-locally in `session-safety/` and must be resumed explicitly. See
-[scrapmf safety](../cli-reference/safety).
+Session restrictions (rate limit / verification / access denied) are stored locally in `session-safety/` and must be resumed explicitly. See [scrapmf safety](../cli-reference/safety).

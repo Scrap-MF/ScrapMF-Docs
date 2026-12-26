@@ -1,8 +1,8 @@
 # Firefox extension: ElDevoraCucas
 
-**ElDevoraCucas** is a companion Firefox extension that exports a Netscape
-`cookies.txt` for the networks scrapmf supports, straight from a logged-in
-Firefox session. It also implants a `cookies.txt` back into a browser.
+**ElDevoraCucas** is MFApplications' companion Firefox extension. It exports a Netscape `cookies.txt` for the networks scrapmf supports, straight from a logged-in Firefox session. It also implants a `cookies.txt` back into a browser.
+
+You need cookies. The browser has cookies. ElDevoraCucas gets them out clean. Efficiency.
 
 - Repository: [Scrap-MF/ElDevoraCucasMF](https://github.com/Scrap-MF/ElDevoraCucasMF)
 - Extension ID: `eldevoracucas@mfapplications`
@@ -92,6 +92,8 @@ the symlink that `termux-setup-storage` creates. scrapmf reads the file you hand
 it and does not refresh it — re-export when the session expires.
 
 > Cookie files are account credentials. Never commit or share them.
+
+And same rule as always: only accounts/content you have access to and permission for. No weird moves.
 
 ## Privacy
 

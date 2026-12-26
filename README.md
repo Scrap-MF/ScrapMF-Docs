@@ -1,10 +1,10 @@
 # ScrapMF — Documentation site
 
-[Docusaurus](https://docusaurus.io/) website documenting the
-[ScrapMF CLI](https://github.com/Scrap-MF/ScrapMF-Rust-CLI): a safe, interactive
-archiver for social media galleries.
+[Docusaurus](https://docusaurus.io/) website documenting the [ScrapMF CLI](https://github.com/Scrap-MF/ScrapMF-Rust-CLI): MFApplications' safe, interactive archiver for social media galleries.
 
-**Languages:** English (source, `docs/`) · Español (`i18n/es/`)
+The docs are English-first, Sbtn-flavored, and built to be useful. No sleepy manuals.
+
+**Languages:** English (source, `docs/`) · Español UI strings (`i18n/es/`)
 
 ## Requirements
 

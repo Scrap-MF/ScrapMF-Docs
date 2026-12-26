@@ -4,8 +4,7 @@ sidebar_label: "Saved profile"
 
 # Saved profile
 
-A **saved profile** is a reusable batch for a person or group: one or more
-accounts across sites, with content selections you can run again.
+A **saved profile** is a reusable batch for a person or group: one or more accounts across sites, with content selections you can run again.
 
 Saved profiles are stored in `~/.config/scrapmf/profiles/`.
 
@@ -18,7 +17,7 @@ Saved profiles are stored in `~/.config/scrapmf/profiles/`.
 
 ## When to use it
 
-Use **Saved profile** when you repeatedly download the same accounts.
+Use **Saved profile** when you repeatedly download the same accounts. Because doing the same setup twice by hand is not a workflow — it's a bad habit.
 
 | Option | Best for |
 |---|---|
@@ -43,9 +42,7 @@ Navigation: `Esc` goes back to the previous step.
 - If you select 2+ accounts from the same menu-capable site, ScrapMF can apply the same content selection to all of them.
 - **All** selects every content kind supported by that site.
 
-For Threads and TikTok, a complete **All** selection runs as one native job
-("all content") without content-selection flags. Partial selections run explicit
-per-kind jobs. See [Site-specific flows](../configuration/site-flows).
+For Threads and TikTok, a complete **All** selection runs as one native job ("all content") without content-selection flags. Partial selections run explicit per-kind jobs. See [Site-specific flows](../configuration/site-flows).
 
 ## Where files are saved
 
@@ -58,8 +55,7 @@ Saved profile mode uses the profile name as the root:
 - `scrapmf_root` = profile name.
 - The final suffix (posts/reels/stories/highlights/...) comes from `sites/<site>.toml`.
 
-Changing site templates affects new downloads; existing files are not moved.
-See [Sites configuration](../configuration/sites).
+Changing site templates affects new downloads; existing files are not moved. See [Sites configuration](../configuration/sites).
 
 ## Cookies and config resolution
 
@@ -69,8 +65,7 @@ Saved profiles use normal ScrapMF config resolution:
 - Cookies: CLI flag > named cookie profile > account > profile > site > global browser setting.
 - Extra args: site args merged with account args (validated).
 
-If a site/session is paused due to a restriction (rate limit/verification/access
-denied), resolve it and resume with [scrapmf safety](../cli-reference/safety).
+If a site/session is paused due to a restriction (rate limit/verification/access denied), resolve it and resume with [scrapmf safety](../cli-reference/safety).
 
 ## Re-runs and safety
 
@@ -78,6 +73,8 @@ denied), resolve it and resume with [scrapmf safety](../cli-reference/safety).
 - Disable dedup for one run with `--no-archive` (CLI).
 - Use `--dry-run` (CLI) to validate before downloading.
 - The dashboard groups jobs by path (`root → site → account`) and shows one leaf per selection. `Ctrl+C` cancels.
+
+Only accounts/content you have access to and permission for. Always.
 
 ## Examples
 
@@ -89,7 +86,7 @@ denied), resolve it and resume with [scrapmf safety](../cli-reference/safety).
 
 - If there are no profiles, create one first.
 - If a profile has no accounts, add accounts in configuration.
-- Missing site config/plugins can limit or block a run (TikTok/Threads need their plugins enabled).
+- Missing site config/plugins can limit or block a run (TikTok/Threads need their MFApplications plugins enabled).
 
 ## See also
 

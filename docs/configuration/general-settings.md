@@ -7,9 +7,7 @@ sidebar_label: "General settings"
 
 Global defaults live in `~/.config/scrapmf/config.toml`.
 
-Use this file for settings that apply across sites and runs. For per-network
-options, use [Sites](./sites). For saved people/accounts, use
-[Profiles](./profiles).
+Use this file for settings that apply across sites and runs. For per-network options, use [Sites](./sites). For saved people/accounts, use [Profiles](./profiles).
 
 ## Minimal example
 
@@ -46,7 +44,7 @@ auto_install_backends = true
 
 - **Change `output_dir`** if you want one default location for all downloads.
 - **Set `cookies_from_browser`** when most sites should use the same logged-in browser session.
-- **Lower/raise `session_interval_seconds`** only if you understand the site's rate limits. Lower values are riskier.
+- **Lower/raise `session_interval_seconds`** only if you understand the site's rate limits. Lower values are riskier. Speed is good. Getting blocked is stupid.
 - **Change watch settings** only if you use Watch (`watch` command/TUI).
 
 ## See also

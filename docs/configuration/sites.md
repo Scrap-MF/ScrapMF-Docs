@@ -5,8 +5,7 @@ sidebar_label: "Sites"
 
 # Sites (`sites/*.toml`)
 
-One file per network. The file stem is the site key used by presets, profiles
-and URL auto-matching.
+One file per network. The file stem is the site key used by presets, profiles, and URL auto-matching.
 
 ## Example
 
@@ -52,8 +51,7 @@ You can change how files are named and where they are placed.
 
 ### `filename_template` (file name)
 
-Controls the final file name. This is passed to gallery-dl as the filename
-template.
+Controls the final file name. This is passed to gallery-dl as the filename template.
 
 Common safe changes:
 
@@ -75,8 +73,7 @@ Useful fields (depends on site/extractor):
 - `{num:02d}`: item number in a carousel/set (`01`, `02`, ...).
 - `{extension}`: file extension.
 
-Use the generated `sites/<site>.toml` for that site as the base; it contains the
-real template and available fields for that network.
+Use the generated `sites/<site>.toml` for that site as the base; it contains the real template and available fields for that network.
 
 ### `directory_template` (folder layout)
 
@@ -90,8 +87,7 @@ directory_template = ["{scrapmf_root}", "{category}", "{username}", "{subcategor
 directory_template = ["{scrapmf_root}", "{username}", "{subcategory}"]
 ```
 
-Changing `directory_template` affects new downloads. Existing files are not
-moved automatically.
+Changing `directory_template` affects new downloads. Existing files are not moved automatically.
 
 ## Warning: avoid overwrites (keep a unique ID)
 
@@ -103,9 +99,7 @@ Always keep:
 - `{num:02d}` when one post can contain multiple files (carousel);
 - `{extension}`.
 
-If two different files resolve to the same final name/path, they can collide or
-overwrite each other. Archive/dedup helps track downloads, but it does **not**
-make non-unique names safe.
+If two different files resolve to the same final name/path, they can collide or overwrite each other. Archive/dedup helps track downloads, but it does **not** make non-unique names safe.
 
 ### Bad vs good examples
 
@@ -125,8 +119,7 @@ There are two different IDs:
 - `site = "instagram"` identifies the **site config**.
 - `{post_id}` / `{media_id}` (or equivalent) identifies the **content item**.
 
-For safe naming, the important one is the **content ID** inside
-`filename_template`. Do not remove it when changing date/name/layout.
+For safe naming, the important one is the **content ID** inside `filename_template`. Do not remove it when changing date/name/layout.
 
 ## Safe workflow
 
@@ -137,8 +130,7 @@ For safe naming, the important one is the **content ID** inside
 
 ## Auto-matching
 
-When you scrape a URL, scrapmf picks the site whose pattern is the longest
-substring match. Additional `patterns` entries are matched alongside `pattern`.
+When you scrape a URL, scrapmf picks the site whose pattern is the longest substring match. Additional `patterns` entries are matched alongside `pattern`.
 
 ## Next
 
