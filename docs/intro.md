@@ -33,7 +33,7 @@ Your archives stay reproducible. Your failures are real failures — not some ra
 
 | Network | Content kinds |
 |---|---|
-| Instagram | All · Posts · Reels · Highlights · Stories · Profile |
+| Instagram | All · Posts · Reels · Highlights · Stories · Profile · Instagram_id |
 | TikTok | All · Videos · Photos · Stories · Profile |
 | Twitter/X | All · Media · Profile |
 | VSCO | All · Media · Profile |

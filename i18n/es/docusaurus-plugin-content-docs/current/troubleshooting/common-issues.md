@@ -2,6 +2,8 @@
 
 ¿Algo se rompió? Bien. Diagnostica, arregla, sigue.
 
+Síntomas, causas y arreglos para los fallos más frecuentes de scrapmf.
+
 ## "gallery-dl backend is not installed"
 
 Ejecuta `scrapmf setup` para instalar el backend pineado. Si ya está instalado, revisa `doctor` — te dice el binario resuelto y su origen.
@@ -10,7 +12,11 @@ Ejecuta `scrapmf setup` para instalar el backend pineado. Si ya está instalado,
 
 La sesión expiró. Vuelve a capturar cookies: **Configuration → Cookie profiles → Refresh**, luego re-ejecuta. Para una cuenta privada, asegúrate de que la sesión que capturaste realmente la sigue.
 
-En Android/Termux, `--cookies-from-browser` no puede leer bases de cookies del navegador: re-exporta `cookies.txt` con la extensión de Firefox ElDevoraCucas, cópialo a `~/.config/scrapmf/cookies/` y pásalo con `--cookies`.
+En Android/Termux, `--cookies-from-browser` no puede leer bases de cookies del navegador: re-exporta `cookies.txt` con la extensión de Firefox ElDevoraCucas, cópialo a `~/.config/scrapmf/cookies/` y pásalo con `--cookies`. Ver [Perfiles de cookies](../cookies/profiles).
+
+## Windows: "no cookies could be decrypted" para Chrome o Brave
+
+Chrome y Brave 127 y siguientes cifran cookies con cifrado app-bound. scrapmf no puede desbloquear esa llave desde fuera del navegador, así que la captura automática falla con "AES-256-GCM authentication failed". Usa Firefox (captura automático en Windows) o importa un `cookies.txt` Netscape exportado con *Get cookies.txt LOCALLY*.
 
 ## "Failed to retrieve rehydration data" (TikTok)
 
@@ -31,10 +37,6 @@ Revisa la sintaxis TOML de `sites/*.toml`. `doctor` parsea cada archivo de sitio
 ## El menú interactivo se renderiza mal
 
 Usa una terminal con soporte de color verdadero.
-
-## Windows: "no cookies could be decrypted" para Chrome o Brave
-
-Chrome y Brave 127 y siguientes cifran cookies con cifrado app-bound. scrapmf no puede desbloquear esa llave desde fuera del navegador, así que la captura automática falla con "AES-256-GCM authentication failed". Usa Firefox (captura automático en Windows) o importa un `cookies.txt` Netscape exportado con *Get cookies.txt LOCALLY*.
 
 ## Instagram: `NotFoundError: Requested user could not be found` (reels/stories)
 
@@ -62,7 +64,7 @@ ScrapMF detiene una corrida cuando un sitio reporta rate limit, acceso denegado 
 - Resuelve la restricción en la cuenta/navegador primero.
 - Reanuda manualmente: `scrapmf safety resume <ID>`
 
-Si el sitio mandó `Retry-After`, ScrapMF rechaza el resume temprano hasta que pase ese plazo.
+Si el sitio mandó `Retry-After`, ScrapMF rechaza el resume temprano hasta que pase ese plazo. Ver [scrapmf safety](../cli-reference/safety).
 
 ## "Session busy" o jobs esperando
 

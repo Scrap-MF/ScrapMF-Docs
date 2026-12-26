@@ -7,32 +7,19 @@ sidebar_label: "Tareas"
 
 Una tarea es un lote guardado: cuentas fijas y elecciones de contenido que puedes volver a ejecutar.
 
-Las tareas se guardan como archivos TOML en `~/.config/scrapmf/tasks/`.
-
-## Para qué sirven las tareas
-
-- Reusar la misma selección de descarga desde el TUI (**Download content → Tasks**).
-- Ejecutar un lote guardado desde Watch con `task:NAME`.
+Las tareas se guardan como archivos TOML en `~/.config/scrapmf/tasks/` y se pueden ejecutar desde el TUI o desde Watch como `task:NAME`.
 
 Lo armas una vez. Lo corres para siempre. Ese es el punto.
 
-## Ejemplo
+## Qué contiene una tarea
 
-`~/.config/scrapmf/tasks/backup.toml`:
+- Un nombre (nombre del archivo).
+- Un mapa de sitio → cuentas, cada una con username, sesión y `kinds`.
+- `"All"` se expande por sitio cuando la tarea corre.
 
-```toml
-name = "backup"
+Las tareas no guardan config de salida/templates; la media cae bajo el nombre de la tarea.
 
-[[accounts.instagram]]
-username = "example"
-kinds = ["Posts", "Reels"]
-
-[[accounts.tiktok]]
-username = "example"
-kinds = ["Videos"]
-```
-
-Los campos exactos dependen de las opciones de sitio/cuenta que guardaste. La forma más fácil de crear o editar tareas es desde el menú interactivo.
+Para el flujo completo del wizard y uso, ver [Descargar contenido → Tareas](../download-content/tasks).
 
 ## Notas
 
@@ -42,4 +29,5 @@ Los campos exactos dependen de las opciones de sitio/cuenta que guardaste. La fo
 
 ## Ver también
 
+- [Descargar contenido → Tareas](../download-content/tasks)
 - [Watch](./watch)

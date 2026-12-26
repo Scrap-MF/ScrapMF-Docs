@@ -19,27 +19,11 @@ On Android/Termux, use the **ElDevoraCucas** Firefox extension to export `cookie
 
 ## Android / Termux
 
-`--cookies-from-browser` cannot work in Termux: browser cookie databases live in app-private storage that Termux cannot read without root. That's an Android wall, not a scrapmf bug. Export a Netscape `cookies.txt` instead and pass it with `--cookies`.
+`--cookies-from-browser` cannot work in Termux: browser cookie databases live in app-private storage that Termux cannot read without root. That's an Android wall, not a scrapmf bug.
 
-The companion Firefox extension **ElDevoraCucas** ([Scrap-MF/ElDevoraCucasMF](https://github.com/Scrap-MF/ElDevoraCucasMF)) exports a `cookies.txt` for Instagram, TikTok, Twitter/X, VSCO, Threads, and Facebook straight from a logged-in Firefox session:
+Use the MFApplications companion extension **ElDevoraCucas** to export a Netscape `cookies.txt`, then pass it with `--cookies`. Full workflow: [Firefox extension: ElDevoraCucas](./firefox-extension).
 
-1. Install it in **Firefox for Android** (Firefox Nightly with `xpinstall.signatures.required` set to `false`, or from AMO once listed).
-2. Log in to the sites you want inside Firefox.
-3. Open the extension popup, tick the networks, and download `cookies.txt`.
-4. Copy the file into Termux's config dir:
-
-   ```bash
-   termux-setup-storage   # once per fresh install
-   cp ~/storage/downloads/cookies.txt ~/.config/scrapmf/cookies/android.txt
-   scrapmf scrape "https://www.instagram.com/sbtn_mf/" \
-     --cookies ~/.config/scrapmf/cookies/android.txt
-   ```
-
-Firefox writes downloads to `~/storage/downloads`, which Termux reaches through the symlink that `termux-setup-storage` creates. scrapmf reads the file you hand it and does not refresh it — re-export when the session expires.
-
-> Cookie files are account credentials. Never commit or share them.
-
-And one more thing, because apparently it needs saying: only use sessions for accounts/content you have access to and permission for. Don't be weird.
+> Cookie files are account credentials. Never commit or share them. Only use sessions for accounts/content you have access to and permission for.
 
 ## Precedence
 

@@ -39,35 +39,18 @@ Un perfil también puede llevar `overrides` con secciones con forma de `sites/<s
 
 Puedes gestionar perfiles desde el TUI (**Configuration → Manage Profiles**) o editando archivos TOML.
 
-Desde el TUI puedes crear, editar y borrar perfiles sin tocar TOML.
-
 Las listas legacy `sites = ["instagram"]` todavía se aceptan y se migran a `accounts` automáticamente.
 
-## Descargar con un perfil guardado
+## Usar perfiles
 
-Los perfiles se pueden usar desde **Download content → Saved profile** en el TUI como lote reutilizable (elegir perfil, seleccionar cuentas, elegir contenido, ejecutar).
+- Flujo de descarga en TUI: [Perfil guardado](../download-content/saved-profile)
+- Fuente de Watch: `profile:NAME` (ver [Watch](./watch))
 
-Para el flujo paso a paso y comportamiento (`All`, selección por cuenta, atajos, layout de salida), ver [Perfil guardado](../download-content/saved-profile).
-
-Para Threads/TikTok, una selección completa **All** corre como un solo job nativo; selecciones parciales corren por tipo. Ver [Flujos por sitio](./site-flows) y [Sitios](./sites).
-
-## Cookies y resolución de config
-
-Los perfiles usan reglas normales de resolución:
-
-- Cookies: flag CLI > perfil de cookies con nombre > cuenta > perfil > sitio > setting global de navegador.
-- Salida: CLI `--output` > cuenta/perfil/sitio > `general.output_dir`.
-- Args extra: args del sitio mezclados con args de la cuenta (validados).
-
-Si una sesión/sitio está pausada por una restricción, reanúdala con [scrapmf safety](../cli-reference/safety).
-
-## Watch
-
-Un perfil puede usarse como fuente de Watch: `profile:NAME`. Ver [Watch](./watch).
+Los perfiles siguen las reglas normales de resolución de ScrapMF (flags CLI > cuenta/perfil/sitio/global). Si una sesión está pausada por una restricción, reanúdala con [scrapmf safety](../cli-reference/safety).
 
 ## Ver también
 
+- [Perfil guardado](../download-content/saved-profile)
 - [Sitios](./sites)
 - [Tareas](./tasks)
 - [Perfiles de cookies](../cookies/profiles)
-- [Ajustes generales](./general-settings)

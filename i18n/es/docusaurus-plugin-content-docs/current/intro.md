@@ -33,7 +33,7 @@ Tus archivos se mantienen reproducibles. Tus fallos son fallos reales — no una
 
 | Red | Tipos de contenido |
 |---|---|
-| Instagram | Todo · Posts · Reels · Highlights · Stories · Perfil |
+| Instagram | Todo · Posts · Reels · Highlights · Stories · Perfil · Instagram_id |
 | TikTok | Todo · Videos · Fotos · Stories · Perfil |
 | Twitter/X | Todo · Media · Perfil |
 | VSCO | Todo · Media · Perfil |

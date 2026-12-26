@@ -19,27 +19,11 @@ En Android/Termux, usa la extensión de Firefox **ElDevoraCucas** para exportar 
 
 ## Android / Termux
 
-`--cookies-from-browser` no puede funcionar en Termux: las bases de cookies del navegador viven en almacenamiento privado de la app que Termux no puede leer sin root. Eso es un muro de Android, no un bug de scrapmf. Exporta un `cookies.txt` Netscape y pásalo con `--cookies`.
+`--cookies-from-browser` no puede funcionar en Termux: las bases de cookies del navegador viven en almacenamiento privado de la app que Termux no puede leer sin root. Eso es un muro de Android, no un bug de scrapmf.
 
-La extensión compañera de Firefox **ElDevoraCucas** ([Scrap-MF/ElDevoraCucasMF](https://github.com/Scrap-MF/ElDevoraCucasMF)) exporta un `cookies.txt` para Instagram, TikTok, Twitter/X, VSCO, Threads y Facebook directo desde una sesión logueada de Firefox:
+Usa la extensión compañera de MFApplications **ElDevoraCucas** para exportar un `cookies.txt` Netscape y luego pásalo con `--cookies`. Flujo completo: [Extensión de Firefox: ElDevoraCucas](./firefox-extension).
 
-1. Instálala en **Firefox for Android** (Firefox Nightly con `xpinstall.signatures.required` en `false`, o desde AMO cuando esté listada).
-2. Inicia sesión en los sitios que quieres dentro de Firefox.
-3. Abre el popup de la extensión, marca las redes y descarga `cookies.txt`.
-4. Copia el archivo al directorio de config de Termux:
-
-   ```bash
-   termux-setup-storage   # una vez por instalación fresca
-   cp ~/storage/downloads/cookies.txt ~/.config/scrapmf/cookies/android.txt
-   scrapmf scrape "https://www.instagram.com/sbtn_mf/" \
-     --cookies ~/.config/scrapmf/cookies/android.txt
-   ```
-
-Firefox escribe descargas en `~/storage/downloads`, al que Termux llega por el symlink que crea `termux-setup-storage`. scrapmf lee el archivo que le das y no lo refresca — vuelve a exportar cuando la sesión expire.
-
-> Los archivos de cookies son credenciales de cuenta. Nunca los comitees ni los compartas.
-
-Y una cosa más, porque aparentemente hay que decirlo: usa solo sesiones de cuentas/contenido a los que tengas acceso y permiso. Nada de rarezas.
+> Los archivos de cookies son credenciales de cuenta. Nunca los comitees ni los compartas. Usa solo sesiones de cuentas/contenido a los que tengas acceso y permiso.
 
 ## Precedencia
 

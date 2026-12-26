@@ -39,35 +39,18 @@ A profile can also carry `overrides` with whole `sites/<site>.toml`-shaped secti
 
 You can manage profiles from the TUI (**Configuration → Manage Profiles**) or by editing TOML files.
 
-From the TUI you can create, edit, and delete profiles without touching TOML.
-
 Legacy `sites = ["instagram"]` lists are still accepted and migrated to `accounts` automatically.
 
-## Download with a saved profile
+## Use profiles
 
-Profiles can be used from **Download content → Saved profile** in the TUI as a reusable batch (pick profile, select accounts, choose content, run).
+- TUI download flow: [Saved profile](../download-content/saved-profile)
+- Watch source: `profile:NAME` (see [Watch](./watch))
 
-For the step-by-step flow and behavior (`All`, per-account selection, shortcuts, output layout), see [Saved profile](../download-content/saved-profile).
-
-For Threads/TikTok, a complete `All` selection runs as one native job; partial selections run per kind. See [Site-specific flows](./site-flows) and [Sites](./sites).
-
-## Cookies and config resolution
-
-Profiles use normal resolution rules:
-
-- Cookies: CLI flag > named cookie profile > account > profile > site > global browser setting.
-- Output: CLI `--output` > account/profile/site > `general.output_dir`.
-- Extra args: site args merged with account args (validated).
-
-If a site/session is paused by a restriction, resume it with [scrapmf safety](../cli-reference/safety).
-
-## Watch
-
-A profile can be used as a Watch source: `profile:NAME`. See [Watch](./watch).
+Profiles follow normal ScrapMF resolution rules (CLI flags > account/profile/site/global). If a session is paused by a restriction, resume it with [scrapmf safety](../cli-reference/safety).
 
 ## See also
 
+- [Saved profile](../download-content/saved-profile)
 - [Sites](./sites)
 - [Tasks](./tasks)
 - [Cookie profiles](../cookies/profiles)
-- [General settings](./general-settings)

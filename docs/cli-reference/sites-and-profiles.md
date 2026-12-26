@@ -2,26 +2,13 @@
 
 CLI helpers for listing registered sites and stored cookie profiles.
 
-> Note: `scrapmf profiles` here refers to **cookie profiles** (`cookies/*.txt`), not account profiles (`profiles/*.toml`). For account profile configuration, see [Configuration: Profiles](../configuration/profiles).
+> Note: `scrapmf profiles` here means **cookie profiles** (`cookies/*.txt`), not account profiles (`profiles/*.toml`). For account profile configuration, see [Configuration: Profiles](../configuration/profiles).
 
-## Sites
-
-```bash
-scrapmf sites list
-```
-
-Lists registered sites and their backends.
-
-## Cookie profiles
+## Commands
 
 ```bash
-scrapmf profiles list
+scrapmf sites list      # registered sites and their backends
+scrapmf profiles list   # stored cookie profiles
 ```
 
-Lists stored cookie profiles.
-
-## See also
-
-- [Cookie profiles](../cookies/profiles)
-- [Configuration: Profiles](../configuration/profiles)
-- [Sites configuration](../configuration/sites)
+For details, see [Cookie profiles](../cookies/profiles) and [Sites configuration](../configuration/sites).

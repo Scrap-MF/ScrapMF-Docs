@@ -7,32 +7,19 @@ sidebar_label: "Tasks"
 
 A task is a saved batch: fixed accounts and content choices you can run again.
 
-Tasks are stored as TOML files in `~/.config/scrapmf/tasks/`.
-
-## What tasks are for
-
-- Reuse the same download selection from the TUI (**Download content → Tasks**).
-- Run a saved batch from Watch with `task:NAME`.
+Tasks are stored as TOML files in `~/.config/scrapmf/tasks/` and can be run from the TUI or from Watch as `task:NAME`.
 
 Build it once. Run it forever. That's the point.
 
-## Example
+## What a task contains
 
-`~/.config/scrapmf/tasks/backup.toml`:
+- A name (file stem).
+- A map of site → accounts, each with username, session, and `kinds`.
+- `"All"` expands per site when the task runs.
 
-```toml
-name = "backup"
+Tasks store no output/template config; media lands under the task name.
 
-[[accounts.instagram]]
-username = "example"
-kinds = ["Posts", "Reels"]
-
-[[accounts.tiktok]]
-username = "example"
-kinds = ["Videos"]
-```
-
-The exact fields depend on the site/account options you saved. The easiest way to create or edit tasks is from the interactive menu.
+For the full wizard flow and usage, see [Download content → Tasks](../download-content/tasks).
 
 ## Notes
 
@@ -42,4 +29,5 @@ The exact fields depend on the site/account options you saved. The easiest way t
 
 ## See also
 
+- [Download content → Tasks](../download-content/tasks)
 - [Watch](./watch)
