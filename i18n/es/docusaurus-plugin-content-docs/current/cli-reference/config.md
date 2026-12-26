@@ -1,6 +1,8 @@
 # scrapmf config
 
-Administra la configuración TOML.
+Gestiona la configuración TOML.
+
+Sin settings misteriosos. Un archivo, reglas claras, escrituras atómicas.
 
 ## Subcomandos
 
@@ -13,8 +15,7 @@ Administra la configuración TOML.
 
 ## El archivo
 
-La configuración vive en `~/.config/scrapmf/config.toml` (modo `0600`,
-directorio `0700`). Las escrituras son atómicas.
+La config vive en `~/.config/scrapmf/config.toml` (modo `0600`, directorio `0700`). Las escrituras son atómicas: el contenido nuevo se escribe en un archivo temporal y se renombra sobre el original, para que un crash no te deje con un archivo a medio escribir.
 
 ```toml
 [general]
@@ -34,19 +35,19 @@ archive = true
 
 | Clave | Por defecto | Significado |
 |---|---|---|
-| `output_dir` | `~/scrapmf` | Directorio base de salida. `~` se expande. |
-| `archive` | `true` | Mantiene un archivo de descarga por cuenta (dedup). |
-| `cookies_from_browser` | sin definir | Navegador desde el que leer cookies de sesión para todos los sitios. |
-| `session_interval_seconds` | `2` | Tiempo mínimo de espera entre jobs del mismo sitio y sesión. `0` desactiva solo este delay. Aplica a ejecuciones manuales, tareas y watch (incluyendo lookups/dry runs). |
-| `watch_max_concurrent` | `4` | Máximo de ciclos Watch concurrentes, incluyendo jobs en cola por sesión. Rango válido: `1`-`32`. Reinicia el scheduler después de cambiarlo. |
-| `watch_history_days` | `0` | Borra historial de Watch más antiguo que esta cantidad de días. `0` conserva todo el historial. La limpieza corre al iniciar el scheduler y cada 24 horas. |
+| `output_dir` | `~/scrapmf` | Directorio base de salida. Se expande `~`. |
+| `archive` | `true` | Mantiene un archivo de descargas por cuenta (dedup). |
+| `cookies_from_browser` | sin definir | Navegador desde el cual leer cookies de sesión, para todos los sitios. |
+| `session_interval_seconds` | `2` | Tiempo mínimo inactivo entre jobs del mismo sitio y sesión. `0` desactiva solo este delay. Aplica a corridas manuales, tareas y watch (incluyendo lookups/dry runs). |
+| `watch_max_concurrent` | `4` | Máximo de ciclos Watch concurrentes, incluyendo jobs en cola por una sesión. Rango válido: `1`-`32`. Reinicia el scheduler después de cambiarlo. |
+| `watch_history_days` | `0` | Borra historial de Watch más viejo que esta cantidad de días. `0` conserva todo el historial. La limpieza corre al iniciar el scheduler y cada 24 horas. |
 | `language` | `en` | Idioma de UI (`en` o `es`). |
 
 ### `[backend]`
 
 | Clave | Por defecto | Significado |
 |---|---|---|
-| `gallery_dl_path` | sin definir | Ruta explícita a un binario de gallery-dl, que reemplaza incluso al incluido. |
+| `gallery_dl_path` | sin definir | Ruta explícita a un binario de gallery-dl, sobrescribe incluso el incluido. |
 | `auto_install_backends` | `true` | Ofrece instalar el backend incluido en la primera ejecución interactiva. |
 
 ## Siguiente

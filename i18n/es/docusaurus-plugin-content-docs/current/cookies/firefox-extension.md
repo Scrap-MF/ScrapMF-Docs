@@ -1,9 +1,8 @@
 # Extensión Firefox: ElDevoraCucas
 
-**ElDevoraCucas** es una extensión companion de Firefox que exporta un
-`cookies.txt` Netscape para las redes que soporta scrapmf, directamente desde
-una sesión de Firefox con sesión iniciada. También implanta un `cookies.txt` de
-vuelta en un navegador.
+**ElDevoraCucas** es la extensión compañera de Firefox de MFApplications. Exporta un `cookies.txt` Netscape para las redes que soporta scrapmf, directamente desde una sesión de Firefox con sesión iniciada. También implanta un `cookies.txt` de vuelta en un navegador.
+
+Necesitas cookies. El navegador tiene cookies. ElDevoraCucas las saca limpio. Eficiencia.
 
 - Repositorio: [Scrap-MF/ElDevoraCucasMF](https://github.com/Scrap-MF/ElDevoraCucasMF)
 - ID de la extensión: `eldevoracucas@mfapplications`

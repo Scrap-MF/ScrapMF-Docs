@@ -1,13 +1,10 @@
 # scrapmf sites & profiles
 
-Helpers CLI para listar sitios registrados y perfiles de cookies guardados.
+Helpers de CLI para listar sitios registrados y perfiles de cookies guardados.
 
-> Nota: `scrapmf profiles` aquí se refiere a **perfiles de cookies**
-> (`cookies/*.txt`), no a perfiles de cuentas (`profiles/*.toml`). Para la
-> configuración de perfiles de cuentas, ver
-> [Configuración: Perfiles](../configuration/profiles).
+> Nota: `scrapmf profiles` aquí se refiere a **perfiles de cookies** (`cookies/*.txt`), no a perfiles de cuentas (`profiles/*.toml`). Para configuración de perfiles de cuentas, ver [Configuración: Perfiles](../configuration/profiles).
 
-## Sites
+## Sitios
 
 ```bash
 scrapmf sites list

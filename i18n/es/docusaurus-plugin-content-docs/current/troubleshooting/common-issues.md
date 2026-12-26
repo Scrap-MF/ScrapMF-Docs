@@ -1,109 +1,86 @@
 # Problemas comunes
 
-Síntomas, causas y soluciones para los fallos más frecuentes de scrapmf.
+¿Algo se rompió? Bien. Diagnostica, arregla, sigue.
 
 ## "gallery-dl backend is not installed"
 
-Ejecuta `scrapmf setup` para instalar el backend pinneado. Si ya está
-instalado, revisa `doctor` — nombra el binario resuelto y su fuente.
+Ejecuta `scrapmf setup` para instalar el backend pineado. Si ya está instalado, revisa `doctor` — te dice el binario resuelto y su origen.
 
 ## "Login required" / errores de autenticación
 
-La sesión ha caducado. Recaptura las cookies: **Configuration → Cookie
-profiles → Refresh**, luego re-ejecuta. Para una cuenta privada, asegúrate de
-que la sesión capturada realmente la sigue.
+La sesión expiró. Vuelve a capturar cookies: **Configuration → Cookie profiles → Refresh**, luego re-ejecuta. Para una cuenta privada, asegúrate de que la sesión que capturaste realmente la sigue.
 
-En Android/Termux, `--cookies-from-browser` no puede leer las bases de datos
-del navegador: re-exporta `cookies.txt` con la extensión ElDevoraCucas, cópialo
-a `~/.config/scrapmf/cookies/` y pásalo con `--cookies`.
+En Android/Termux, `--cookies-from-browser` no puede leer bases de cookies del navegador: re-exporta `cookies.txt` con la extensión de Firefox ElDevoraCucas, cópialo a `~/.config/scrapmf/cookies/` y pásalo con `--cookies`.
 
 ## "Failed to retrieve rehydration data" (TikTok)
 
-Un challenge de JavaScript de TikTok. Refresca tu sesión del navegador y
-re-ejecuta; si persiste, el token del CDN ha caducado — espera unos minutos y
-prueba de nuevo.
+Un desafío de JavaScript de TikTok. Refresca tu sesión del navegador y re-ejecuta; si persiste, el token CDN expiró — espera unos minutos y prueba otra vez.
 
 ## Archivos incompletos (`.part`, sin átomo `moov`)
 
-La descarga se interrumpió. Borra el archivo y re-ejecuta: los nombres de
-archivo deterministas hacen que solo se traigan las partes faltantes.
+La descarga se interrumpió. Borra el archivo y re-ejecuta: los nombres determinísticos significan que solo se descargan de nuevo las piezas faltantes.
 
-## Video HEVC no se reproduce
+## El video HEVC no se reproduce
 
-El archivo está bien; el reproductor no tiene decodificador HEVC. Las
-variantes de máxima resolución son cada vez más HEVC/H.265.
+El archivo está bien; el reproductor no tiene decodificador HEVC. Las variantes de máxima resolución son cada vez más HEVC/H.265.
 
-## Config ignorada silenciosamente
+## La config se ignora en silencio
 
-Revisa la sintaxis TOML de `sites/*.toml`. `doctor` parsea cada archivo de site
-y nombra el que esté roto o sin identidad.
+Revisa la sintaxis TOML de `sites/*.toml`. `doctor` parsea cada archivo de sitio y nombra el que está roto o no tiene identidad.
 
 ## El menú interactivo se renderiza mal
 
-Usa una terminal con soporte de true-colour.
+Usa una terminal con soporte de color verdadero.
 
-## Nada ayuda
+## Windows: "no cookies could be decrypted" para Chrome o Brave
 
-Ejecuta `scrapmf doctor` y lee toda la pantalla — reporta backend, plugins,
-cookies, archive y estado del sistema en un solo lugar.
+Chrome y Brave 127 y siguientes cifran cookies con cifrado app-bound. scrapmf no puede desbloquear esa llave desde fuera del navegador, así que la captura automática falla con "AES-256-GCM authentication failed". Usa Firefox (captura automático en Windows) o importa un `cookies.txt` Netscape exportado con *Get cookies.txt LOCALLY*.
 
 ## Instagram: `NotFoundError: Requested user could not be found` (reels/stories)
 
-Los posts funcionan pero reels o stories fallan al instante con `KeyError: 'data'` /
-`NotFoundError: Requested user could not be found`. Suele ser una **sesión
-stale**: los endpoints de stories/reels requieren una cookie más fresca que los
-posts.
+Los posts funcionan pero reels o stories fallan al instante con `KeyError: 'data'` / `NotFoundError: Requested user could not be found`. Normalmente es una **sesión vieja**: los endpoints de stories/reels requieren una cookie más fresca que los posts.
 
-- Ejecuta `scrapmf doctor` — si avisa que la sesión capturada es más antigua
-  que la base de datos del navegador, refrescala:
-  **Configuration → Cookie profiles → Refresh**.
-- Asegúrate de que el navegador esté logueado en Instagram y siga a la cuenta
-  (las stories privadas requieren follow).
-- Workaround: usa el id de la cuenta en lugar del username:
-  `https://www.instagram.com/id:<ds_user_id>/reels/`.
-- Si persiste, exporta cookies frescas con la extensión Firefox
-  **ElDevoraCucas** y pásalas con `--cookies <file>`.
-- Si *sigue* persistiendo, la build pinneada de gallery-dl puede tener un bug
-  solo en dev. Instala la build dev y apunta scrapmf a ella:
+- Ejecuta `scrapmf doctor` — si advierte que la sesión capturada es más vieja que la base de cookies del navegador, refréscala: **Configuration → Cookie profiles → Refresh**.
+- Asegúrate de que el navegador tenga sesión en Instagram y siga la cuenta (stories privadas requieren follow).
+- Workaround: usa el id de cuenta en lugar del username: `https://www.instagram.com/id:<ds_user_id>/reels/`.
+- Si persiste, exporta cookies frescas con la extensión de Firefox **ElDevoraCucas** y pásalas con `--cookies <file>`.
+- Si *aún* persiste, el build pineado de gallery-dl puede tener un bug upstream arreglado solo en dev. Instala un build dev más nuevo y apunta scrapmf a él:
+
   ```bash
   python3 -m venv ~/.local/share/scrapmf/gdl-dev
   ~/.local/share/scrapmf/gdl-dev/bin/pip install git+https://codeberg.org/mikf/gallery-dl.git
   export SCRAPMF_GALLERY_DL="$HOME/.local/share/scrapmf/gdl-dev/bin/gallery-dl"
   ```
-  (o pon `backend.gallery_dl_path` en `config.toml`).
+
+  (o define `backend.gallery_dl_path` en `config.toml`).
 
 ## "Session paused" / rate limit / verificación requerida
 
-ScrapMF detiene una ejecución cuando un sitio reporta rate limit, denegación de
-acceso o requerimiento de verificación de cuenta. Pausa esa sesión/sitio para no
-seguir golpeando la misma restricción.
+ScrapMF detiene una corrida cuando un sitio reporta rate limit, acceso denegado o requisito de verificación de cuenta. Pausa esa sesión/sitio para que otras corridas no sigan pegándole a la misma restricción.
 
-- Ver sesiones pausadas: `scrapmf safety list`
+- Revisa sesiones pausadas: `scrapmf safety list`
 - Resuelve la restricción en la cuenta/navegador primero.
 - Reanuda manualmente: `scrapmf safety resume <ID>`
 
-Si el sitio envió `Retry-After`, ScrapMF rechaza la reanudación temprana hasta
-que pase ese plazo.
+Si el sitio mandó `Retry-After`, ScrapMF rechaza el resume temprano hasta que pase ese plazo.
 
 ## "Session busy" o jobs esperando
 
-Las ejecuciones manuales, tareas y Watch comparten guardas por sitio/sesión. Un
-`scrapmf scrape` directo avisa cuando la sesión está ocupada. Los lotes se
-encolan en orden y esperan el intervalo configurado
-(`general.session_interval_seconds`, por defecto `2`).
+Las corridas manuales, tareas y Watch comparten guards por sitio/sesión. Un `scrapmf scrape` directo avisa cuando la sesión está ocupada. Los lotes hacen cola en orden y esperan el intervalo de sesión configurado (`general.session_interval_seconds`, por defecto `2`).
 
 ## Watch dice que ya está corriendo
 
-Solo un scheduler Watch corre por directorio de configuración. Revisa procesos
-existentes o el servicio systemd de usuario:
+Solo corre un scheduler de Watch por directorio de configuración. Revisa si hay un proceso `scrapmf watch run` existente o el servicio systemd de usuario:
 
 ```sh
 scrapmf watch service status
 systemctl --user status scrapmf-watch.service
 ```
 
-## La base de datos de Watch necesita upgrade
+## La base de Watch necesita upgrade
 
-Después de actualizar ScrapMF, detén procesos/servicios Watch viejos primero y
-luego ejecuta un comando Watch (por ejemplo `scrapmf watch list`) para migrar
-`watch.sqlite` de forma segura antes de iniciar el scheduler.
+Después de actualizar ScrapMF, detén procesos/servicios viejos de Watch primero, luego ejecuta un comando Watch (por ejemplo `scrapmf watch list`) para actualizar `watch.sqlite` de forma segura antes de iniciar el scheduler otra vez.
+
+## Nada funciona
+
+Ejecuta `scrapmf doctor` y lee toda la pantalla — reporta backend, plugins, cookies, archive y estado del sistema en un solo lugar. Luego actúa sobre lo que dice. Ese es todo el juego.

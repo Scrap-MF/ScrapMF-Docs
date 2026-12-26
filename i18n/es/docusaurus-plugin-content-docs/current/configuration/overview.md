@@ -5,11 +5,11 @@ sidebar_label: "Resumen"
 
 # Resumen de configuración
 
-Todo vive bajo `~/.config/scrapmf/` (consciente de XDG):
+Todo vive bajo `~/.config/scrapmf/` (consciente de XDG). Un solo lugar. Sin cacería del tesoro.
 
-```
+```text
 ~/.config/scrapmf/
-├── config.toml        # valores globales por defecto
+├── config.toml        # defaults globales
 ├── sites/*.toml       # opciones por red
 ├── profiles/*.toml    # personas = mapa de sitio → cuentas
 ├── tasks/*.toml       # lotes guardados (contenido fijo, cuentas fijas)
@@ -37,15 +37,12 @@ Todo vive bajo `~/.config/scrapmf/` (consciente de XDG):
 
 | Qué | Orden (gana el primero) |
 |---|---|
-| Directorio de salida | CLI `--output` > preset/sitio `output_dir` > `general.output_dir` |
-| Cookies | flag CLI > `cookie_profile` nombrado > cuenta > perfil > sitio > `general.cookies_from_browser` |
-| Args extra | `extra_args` del sitio fusionados con los de la cuenta; validados contra lista permitida |
+| Directorio de salida | CLI `--output` > `output_dir` de preset/sitio > `general.output_dir` |
+| Cookies | Flag CLI > `cookie_profile` con nombre > cuenta > perfil > sitio > `general.cookies_from_browser` |
+| Args extra | `extra_args` del sitio mezclados con los de la cuenta; validados contra allow-list |
 
-Los archivos en capas se cargan en cada ejecución: un archivo en `sites/` o
-`profiles/` reemplaza el mapa inline del mismo nombre en `config.toml`.
+Los archivos por capas se cargan en cada ejecución: un archivo en `sites/` o `profiles/` sobrescribe el mapa inline del mismo nombre en `config.toml`.
 
-## Estado de seguridad
+## Estado de safety
 
-Las restricciones de sesión (rate limit / verificación / acceso denegado) se
-guardan localmente en `session-safety/` y deben reanudarse explícitamente. Ver
-[scrapmf safety](../cli-reference/safety).
+Las restricciones de sesión (rate limit / verificación / acceso denegado) se guardan localmente en `session-safety/` y deben reanudarse explícitamente. Ver [scrapmf safety](../cli-reference/safety).

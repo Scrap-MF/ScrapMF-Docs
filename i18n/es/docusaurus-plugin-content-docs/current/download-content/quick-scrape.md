@@ -1,32 +1,30 @@
 ---
-sidebar_label: "Quick scrape"
+sidebar_label: "Scrape rápido"
 ---
 
-# Quick scrape
+# Scrape rápido
 
-**Quick scrape** aplana el árbol de directorios para que los archivos queden
-directamente bajo la cuenta:
+**Scrape rápido** aplana el árbol de directorios para que los archivos caigan directo bajo la cuenta:
 
-```
+```text
 {username}/{content-type}/...
 ```
 
-En lugar del layout completo de Save Profile. Úsalo cuando quieras un archivo
-compacto o estés scrapeando una sola cuenta.
+En lugar del layout completo de Perfil guardado. Úsalo cuando quieras un archivo compacto o estés scrapeando una sola cuenta.
 
 ## Qué haces
 
-1. Eliges una red y una cuenta.
-2. Eliges tipos de contenido (o **All**).
-3. Confirmas y ejecutas.
+1. Elige una red y una cuenta.
+2. Elige tipos de contenido (o **All**).
+3. Confirma y ejecuta.
+
+Rápido. Limpio. Sin ceremonia.
 
 ## Diferencias con Perfil guardado
 
-- No se crea ni requiere archivo de perfil.
-- Los segmentos de red/cuenta se eliminan de la plantilla de directorio, así
-  que el resultado queda enraizado en el username.
-- Los sufijos específicos del site (posts, reels, highlights, stories) se
-  conservan.
+- No se crea ni requiere un archivo de perfil.
+- Los segmentos de red/cuenta se quitan del template de directorio, así que el resultado queda enraizado en el username.
+- Los sufijos específicos por sitio (posts, reels, highlights, stories) se mantienen.
 
 ## Ver también
 
